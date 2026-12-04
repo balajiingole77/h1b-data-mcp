@@ -1,6 +1,8 @@
 # H1BVisaJobs hosted MCP server
 
-The code that runs at `https://mcp.h1bvisajobs.com/mcp`. It lets an AI assistant search live job listings from employers that sponsor H-1B visas.
+> **Not deployed yet.** The public endpoint `https://mcp.h1bvisajobs.com/mcp` described below is not live. The code is here so you can read it or self-host it.
+
+The code for the planned endpoint at `https://mcp.h1bvisajobs.com/mcp`. It lets an AI assistant search live job listings from employers that sponsor H-1B visas.
 
 It is a **thin, stateless proxy**: every tool call becomes one HTTPS request to the [H1BVisaJobs public API](https://h1bvisajobs.com/api-docs) (`/v1/*`). It has no database, no business logic and no credentials of its own. The caller's own API key is read from the incoming request and forwarded unchanged, so rate limits and plan limits are enforced by the API, not here.
 

@@ -16,15 +16,6 @@ Claude:  [compare_salary] $140,000 is higher than 48% of 107 comparable
 
 (Real output from the FY2026 Q2 file. Your numbers depend on which files you load.)
 
-There are two servers in this repo:
-
-| | `local-server/` | `hosted-server/` |
-|---|---|---|
-| What it answers | Sponsor history, wage percentiles, salary comparison, individual LCA filings | Live job listings from H-1B sponsoring employers |
-| Data | DOL files you download and load yourself | The [H1BVisaJobs.com](https://h1bvisajobs.com) public API |
-| Runs | On your machine, over stdio, read-only, no network calls | Remote HTTP endpoint at `https://mcp.h1bvisajobs.com/mcp` |
-| Account needed | None | None for the 5-result preview; an API key for full search |
-
 ## Quick start (local server)
 
 You need Node.js 22.13 or newer and Python 3.10 or newer.
@@ -154,16 +145,6 @@ The DOL files include names, emails and phone numbers of employer contacts, atto
 
 The local server opens the database read-only and makes no network requests.
 
-## Hosted job-search server
-
-`hosted-server/` is the code that runs at `https://mcp.h1bvisajobs.com/mcp`. It is a stateless proxy to the H1BVisaJobs public API: it holds no database and no credentials, and forwards the caller's own API key. Use it to search live job listings from H-1B sponsoring employers:
-
-```bash
-claude mcp add --transport http h1bvisajobs https://mcp.h1bvisajobs.com/mcp
-```
-
-`search_jobs_preview` works without a key (5 results per search). Other tools need an API key from <https://h1bvisajobs.com/api-docs>, sent as `Authorization: Bearer <key>`. See [hosted-server/README.md](hosted-server/README.md) for other clients and self-hosting.
-
 ## Repository layout
 
 ```
@@ -171,7 +152,7 @@ schema/lca.sql          SQLite schema shared by loader and server
 loader/load_lca.py      DOL .xlsx -> SQLite (Python, openpyxl)
 loader/test_load_lca.py
 local-server/           stdio MCP server over the SQLite file (TypeScript, node:sqlite)
-hosted-server/          remote MCP proxy for H1BVisaJobs job search (TypeScript)
+hosted-server/          remote MCP proxy for H1BVisaJobs job search (TypeScript, not deployed yet)
 data/                   your downloads and database (git-ignored)
 ```
 
