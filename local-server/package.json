@@ -1,0 +1,28 @@
+{
+  "name": "h1b-lca-mcp",
+  "version": "0.1.0",
+  "description": "Local MCP server that answers H-1B sponsor and wage questions from U.S. Department of Labor LCA disclosure data you download yourself.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "h1b-lca-mcp": "dist/index.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.0.0",
+    "zod": "4.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "tsx": "4.23.13",
+    "typescript": "5.6.3"
+  }
+}

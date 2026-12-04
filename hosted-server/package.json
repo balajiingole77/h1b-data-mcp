@@ -1,0 +1,30 @@
+{
+  "name": "h1bvisajobs-mcp-server",
+  "version": "1.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Remote MCP server exposing the H1BVisaJobs public API (/v1/*) as MCP tools for Claude, ChatGPT, Gemini, and other MCP clients.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/express": "2.0.0",
+    "@modelcontextprotocol/node": "2.0.0",
+    "@modelcontextprotocol/server": "2.0.0",
+    "express": "5.2.1",
+    "zod": "4.5.4"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "20.19.27",
+    "tsx": "4.23.13",
+    "typescript": "5.6.3"
+  }
+}

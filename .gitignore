@@ -1,0 +1,19 @@
+node_modules/
+dist/
+*.log
+
+# Secrets
+.env
+.env.*
+!env.example
+
+# Downloaded government files and the generated database
+data/
+*.xlsx
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+__pycache__/
+*.pyc
+.DS_Store
