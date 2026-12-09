@@ -16,6 +16,11 @@ Claude:  [compare_salary] $140,000 is higher than 48% of 107 comparable
 
 (Real output from the FY2026 Q2 file. Your numbers depend on which files you load.)
 
+Two ways to use it:
+
+- **Local server** (this repo): DOL LCA sponsor and salary data on your own machine. Free and private, about 10 minutes to set up.
+- **Hosted server** (`https://h1bvisajobs.com/mcp`): live H-1B job listings, nothing to install. [Jump to it](#hosted-server-live-h-1b-job-search-nothing-to-install).
+
 ## Quick start (local server)
 
 You need Node.js 22.13 or newer and Python 3.10 or newer.
@@ -60,6 +65,30 @@ claude mcp add h1b-lca -e H1B_DB_PATH="$PWD/data/h1b.sqlite" -- node "$PWD/local
 ```
 
 Restart the client, then ask something like "Which companies in Texas filed the most H-1B LCAs?"
+
+## Hosted server: live H-1B job search, nothing to install
+
+The local server answers from DOL filings. For **live job listings from employers that sponsor H-1B**, plus sponsor records and wage stats, connect your AI tool to the hosted server run by [H1BVisaJobs](https://h1bvisajobs.com/):
+
+**Claude Code**
+
+```bash
+claude mcp add --transport http h1bvisajobs https://h1bvisajobs.com/mcp
+```
+
+**Cursor, VS Code and other clients:** add a remote (HTTP) MCP server with the URL `https://h1bvisajobs.com/mcp`, or in a JSON config:
+
+```json
+{
+  "mcpServers": {
+    "h1bvisajobs": { "url": "https://h1bvisajobs.com/mcp" }
+  }
+}
+```
+
+Tools: `search_jobs`, `get_job`, `search_employers`, `get_employer`, `search_sponsors`, `get_sponsor`, `get_sponsor_cases`, `get_role_wage_stats` and `get_usage`.
+
+It is free to try with no signup or key, with a limited number of searches per IP. Unlimited searches come with H1BVisaJobs Pro: you add your key as an `Authorization: Bearer` header. The current limits are on <https://h1bvisajobs.com/mcp>, and `get_usage` shows how many you have left. The hosted server is a separate service and its code is not in this repository.
 
 ## Downloading the data from the government
 
@@ -152,7 +181,6 @@ schema/lca.sql          SQLite schema shared by loader and server
 loader/load_lca.py      DOL .xlsx -> SQLite (Python, openpyxl)
 loader/test_load_lca.py
 local-server/           stdio MCP server over the SQLite file (TypeScript, node:sqlite)
-hosted-server/          remote MCP proxy for H1BVisaJobs job search (TypeScript, not deployed yet)
 data/                   your downloads and database (git-ignored)
 ```
 
@@ -161,7 +189,6 @@ data/                   your downloads and database (git-ignored)
 ```bash
 python -m unittest discover -s loader            # loader tests (builds small fake .xlsx files)
 cd local-server && npm test && npm run build     # server tests
-cd hosted-server && npm test && npm run build
 ```
 
 Issues and pull requests are welcome, especially support for FY2018 and earlier layouts, Appendix A worksites, and PERM data.

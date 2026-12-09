@@ -22,5 +22,3 @@ jobs:
       - run: python -m unittest discover -s loader -v
       - run: npm ci && npm test && npm run build
         working-directory: local-server
-      - run: npm ci && npm test && npm run build
-        working-directory: hosted-server

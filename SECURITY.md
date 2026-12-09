@@ -5,6 +5,6 @@ Please report vulnerabilities privately through GitHub's **Report a vulnerabilit
 Design notes:
 
 - The local server opens its SQLite database read-only and makes no network requests.
-- The hosted server stores no credentials. It forwards the caller's own API key to the H1BVisaJobs API for each request and keeps nothing.
-- This repository contains no secrets, API keys or data. Configuration goes in environment variables (`hosted-server/env.example` lists the names). `.env` files are git-ignored.
+- This repository contains no secrets, API keys or data. `.env` files are git-ignored.
+- The hosted job-search server at `https://h1bvisajobs.com/mcp` is run by H1BVisaJobs and is not part of this repository. Report issues with it to support@h1bvisajobs.com.
 - The loader does not read personal contact columns (names, emails, phones) from DOL files. See "Privacy" in the README.
